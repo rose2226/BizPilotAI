@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092C27">
+
+    <title>Create Account | BizPilot AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="auth-shell">
+
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-mark">
+                    <span class="brand-mark-inner">B</span>
+                </span>
+                <span class="brand-name">BizPilot<span>AI</span></span>
+            </a>
+
+            <div class="topbar-right">
+                <span>Already have an account?</span>
+                <a href="#" class="signin-link">Sign in</a>
+            </div>
+        </header>
+
+        <section class="auth-layout">
+
+            <div class="intro-panel">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR BUSINESS. YOUR NEXT CHAPTER.
+                </div>
+
+                <h1>
+                    Build smarter.<br>
+                    <span>Grow further.</span>
+                </h1>
+
+                <p class="intro-description">
+                    One intelligent workspace to manage your business,
+                    understand your numbers and turn opportunities into growth.
+                </p>
+
+                <div class="visual-stage">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="visual-glow"></div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-top">
+                            <div>
+                                <span class="dashboard-label">BUSINESS OVERVIEW</span>
+                                <h3>Your business at a glance</h3>
+                            </div>
+                            <span class="live-indicator">PREVIEW</span>
+                        </div>
+
+                        <div class="dashboard-metrics">
+                            <div class="metric-card">
+                                <span>Sales tracking</span>
+                                <strong>01</strong>
+                                <small>Stay on top of orders</small>
+                            </div>
+                            <div class="metric-card metric-highlight">
+                                <span>Smart insights</span>
+                                <strong>AI</strong>
+                                <small>Make informed decisions</small>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-heading">
+                                <span>Business performance</span>
+                                <span class="chart-tag">Illustrative preview</span>
+                            </div>
+
+                            <div class="chart-visual">
+                                <div class="chart-lines">
+                                    <i></i><i></i><i></i><i></i>
+                                </div>
+                                <svg viewBox="0 0 420 110" preserveAspectRatio="none"
+                                     role="img" aria-label="Illustrative rising performance chart">
+                                    <defs>
+                                        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#D8B875" stop-opacity=".28"/>
+                                            <stop offset="100%" stop-color="#D8B875" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0 88 C35 82 45 67 78 73 S130 83 160 55 S215 65 245 42 S300 51 330 27 S385 32 420 8 L420 110 L0 110 Z"
+                                          fill="url(#chartFill)"/>
+                                    <path d="M0 88 C35 82 45 67 78 73 S130 83 160 55 S215 65 245 42 S300 51 330 27 S385 32 420 8"
+                                          fill="none" stroke="#D8B875" stroke-width="3"
+                                          stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-chip chip-top">
+                        <span class="chip-icon">✦</span>
+                        Intelligent insights
+                    </div>
+
+                    <div class="floating-chip chip-bottom">
+                        <span class="chip-pulse"></span>
+                        One workspace. More control.
+                    </div>
+                </div>
+
+                <div class="intro-footer">
+                    <span>BUILT FOR AMBITIOUS BUSINESSES</span>
+                    <span class="footer-line"></span>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <div class="form-panel-glow"></div>
+
+                <div class="form-content">
+                    <div class="form-heading">
+                        <div class="form-kicker">GET STARTED</div>
+                        <h2>Create your account</h2>
+                        <p>Set up your workspace and take control of your business.</p>
+                    </div>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="form-alerts" role="status">
+            {% for category, message in messages %}
+                <div class="form-alert form-alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+                    <form id="registerForm" method="POST"
+                          action="{{ url_for('auth.register') }}" novalidate>
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="field-group">
+                            <label for="full_name">Full name</label>
+                            <div class="input-shell">
+                                <span class="field-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="8" r="3.5"/>
+                                        <path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/>
+                                    </svg>
+                                </span>
+                                <input type="text" id="full_name" name="full_name"
+                                       placeholder="Enter your full name"
+                                       autocomplete="name" required>
+                                <span class="field-check" aria-hidden="true">✓</span>
+                            </div>
+                            <small class="field-error" id="nameError"></small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="email">Email address</label>
+                            <div class="input-shell">
+                                <span class="field-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="3" y="5" width="18" height="14" rx="3"/>
+                                        <path d="m4 7 8 6 8-6"/>
+                                    </svg>
+                                </span>
+                                <input type="email" id="email" name="email"
+                                       placeholder="you@example.com"
+                                       autocomplete="email" required>
+                                <span class="field-check" aria-hidden="true">✓</span>
+                            </div>
+                            <small class="field-error" id="emailError"></small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="password">Password</label>
+                            <div class="input-shell">
+                                <span class="field-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="4" y="10" width="16" height="11" rx="3"/>
+                                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                        <path d="M12 14v3"/>
+                                    </svg>
+                                </span>
+                                <input type="password" id="password" name="password"
+                                       placeholder="Create a strong password"
+                                       autocomplete="new-password" required>
+                                <button type="button" class="password-toggle"
+                                        data-target="password"
+                                        aria-label="Show password">Show</button>
+                            </div>
+
+                            <div class="strength-track">
+                                <span id="strengthBar"></span>
+                            </div>
+                            <div class="strength-caption">
+                                <span id="strengthText">Use at least 8 characters.</span>
+                                <span>SECURITY</span>
+                            </div>
+                            <small class="field-error" id="passwordError"></small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="confirm_password">Confirm password</label>
+                            <div class="input-shell">
+                                <span class="field-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="4" y="10" width="16" height="11" rx="3"/>
+                                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                        <path d="m9 15 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <input type="password" id="confirm_password"
+                                       name="confirm_password"
+                                       placeholder="Enter your password again"
+                                       autocomplete="new-password" required>
+                                <button type="button" class="password-toggle"
+                                        data-target="confirm_password"
+                                        aria-label="Show confirmation password">Show</button>
+                            </div>
+                            <small class="field-error" id="confirmError"></small>
+                        </div>
+
+                        <label class="terms-row">
+                            <input type="checkbox" id="terms" name="terms">
+                            <span class="custom-checkbox"></span>
+                            <span>
+                                I agree to the <a href="#">Terms of Service</a>
+                                and <a href="#">Privacy Policy</a>.
+                            </span>
+                        </label>
+                        <small class="field-error terms-error" id="termsError"></small>
+
+                        <div class="form-message" id="formMessage"
+                             role="alert" aria-live="polite"></div>
+
+                        <button type="submit" class="create-account-btn">
+                            <span>Create account</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+
+                        <div class="divider">
+                            <span></span>
+                            <small>OR CONTINUE WITH</small>
+                            <span></span>
+                        </div>
+
+                        <button type="button" class="google-btn" disabled
+                                title="Google sign-in will be available soon">
+                            <span class="google-symbol">G</span>
+                            <span>Continue with Google</span>
+                            <span class="coming-soon">SOON</span>
+                        </button>
+                    </form>
+
+                    <div class="form-bottom">
+                        <span class="secure-icon">◈</span>
+                        Your information is protected and securely handled.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>© 2026 BizPilot AI</span>
+            <span>Business management, made intelligent.</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
