@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BizPilot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <style>
+        .dashboard-welcome {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 35px;
+        }
+
+        .dashboard-card {
+            padding: 35px;
+            border: 1px solid rgba(216, 184, 117, .25);
+            border-radius: 22px;
+            background: rgba(17, 124, 101, .10);
+            backdrop-filter: blur(20px);
+        }
+
+        .dashboard-card h1 {
+            color: #F5F1E8;
+            font-size: clamp(28px, 4vw, 48px);
+            margin-bottom: 14px;
+        }
+
+        .dashboard-card h1 span {
+            color: #D8B875;
+        }
+
+        .dashboard-card p {
+            color: #A5B7AE;
+            line-height: 1.8;
+        }
+
+        .dashboard-user {
+            color: #D8B875;
+            font-weight: 700;
+        }
+
+        .dashboard-logout {
+            margin-top: 25px;
+        }
+
+        .dashboard-logout button {
+            border: 1px solid rgba(216, 184, 117, .4);
+            background: #117C65;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .dashboard-logout button:hover {
+            background: #D8B875;
+            color: #092C27;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-welcome {
+                margin: 35px 15px;
+                padding: 10px;
+            }
+
+            .dashboard-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-shell">
+
+    <header class="topbar">
+        <a href="{{ url_for('auth.dashboard') }}" class="brand">
+            <span class="brand-mark">B</span>
+            <span class="brand-name">BizPilot <span>AI</span></span>
+        </a>
+
+        <div class="topbar-right">
+            <span class="dashboard-user">{{ current_user.full_name }}</span>
+        </div>
+    </header>
+
+    <main class="dashboard-welcome">
+        <section class="dashboard-card">
+            <div class="form-badge">
+                <span class="form-badge-dot"></span>
+                AUTHENTICATION SUCCESSFUL
+            </div>
+
+            <h1>Welcome aboard,<br><span>{{ current_user.full_name }}.</span></h1>
+
+            <p>
+                You're securely signed in to BizPilot AI.
+                This is the foundation of your business command centre.
+                We'll build your business tools, insights, inventory,
+                sales management and AI features here.
+            </p>
+
+            <form class="dashboard-logout"
+                  method="POST"
+                  action="{{ url_for('auth.logout') }}">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit">Sign out</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <span>© 2026 BizPilot AI</span>
+        <span>Business management, made intelligent.</span>
+    </footer>
+
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BizPilot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <style>
+        .dashboard-welcome {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 35px;
+        }
+
+        .dashboard-card {
+            padding: 35px;
+            border: 1px solid rgba(216, 184, 117, .25);
+            border-radius: 22px;
+            background: rgba(17, 124, 101, .10);
+            backdrop-filter: blur(20px);
+        }
+
+        .dashboard-card h1 {
+            color: #F5F1E8;
+            font-size: clamp(28px, 4vw, 48px);
+            margin-bottom: 14px;
+        }
+
+        .dashboard-card h1 span {
+            color: #D8B875;
+        }
+
+        .dashboard-card p {
+            color: #A5B7AE;
+            line-height: 1.8;
+        }
+
+        .dashboard-user {
+            color: #D8B875;
+            font-weight: 700;
+        }
+
+        .dashboard-logout {
+            margin-top: 25px;
+        }
+
+        .dashboard-logout button {
+            border: 1px solid rgba(216, 184, 117, .4);
+            background: #117C65;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .dashboard-logout button:hover {
+            background: #D8B875;
+            color: #092C27;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-welcome {
+                margin: 35px 15px;
+                padding: 10px;
+            }
+
+            .dashboard-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-shell">
+
+    <header class="topbar">
+        <a href="{{ url_for('auth.dashboard') }}" class="brand">
+            <span class="brand-mark">B</span>
+            <span class="brand-name">BizPilot <span>AI</span></span>
+        </a>
+
+        <div class="topbar-right">
+            <span class="dashboard-user">{{ current_user.full_name }}</span>
+        </div>
+    </header>
+
+    <main class="dashboard-welcome">
+        <section class="dashboard-card">
+            <div class="form-badge">
+                <span class="form-badge-dot"></span>
+                AUTHENTICATION SUCCESSFUL
+            </div>
+
+            <h1>Welcome aboard,<br><span>{{ current_user.full_name }}.</span></h1>
+
+            <p>
+                You're securely signed in to BizPilot AI.
+                This is the foundation of your business command centre.
+                We'll build your business tools, insights, inventory,
+                sales management and AI features here.
+            </p>
+
+            <form class="dashboard-logout"
+                  method="POST"
+                  action="{{ url_for('auth.logout') }}">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit">Sign out</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <span>© 2026 BizPilot AI</span>
+        <span>Business management, made intelligent.</span>
+    </footer>
+
+</div>
+</body>
+</html>

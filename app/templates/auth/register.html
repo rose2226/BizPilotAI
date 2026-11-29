@@ -25,18 +25,18 @@
     <main class="auth-shell">
 
         <header class="topbar">
-            <a href="#" class="brand">
-                <span class="brand-mark">
-                    <span class="brand-mark-inner">B</span>
-                </span>
-                <span class="brand-name">BizPilot<span>AI</span></span>
-            </a>
+    <a href="#" class="brand">
+        <span class="brand-mark">
+            <span class="brand-mark-inner">B</span>
+        </span>
+        <span class="brand-name">BizPilot<span>AI</span></span>
+    </a>
 
-            <div class="topbar-right">
-                <span>Already have an account?</span>
-                <a href="#" class="signin-link">Sign in</a>
-            </div>
-        </header>
+    <div class="topbar-right">
+        <span>Already have an account?</span>
+        <a href="{{ url_for('auth.login') }}" class="signin-link">Sign in</a>
+    </div>
+</header>
 
         <section class="auth-layout">
 

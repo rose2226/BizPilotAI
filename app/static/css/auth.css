@@ -1173,3 +1173,133 @@ a {
     background: rgba(225, 123, 120, .12);
     border: 1px solid rgba(225, 123, 120, .35);
 }
+
+/* ==========================================
+   BIZPILOT AI — LOGIN PAGE
+   ========================================== */
+
+.login-layout {
+    min-height: 72vh;
+}
+
+/* Login form spacing */
+.login-layout .form-panel {
+    animation: fadeUp .7s ease both;
+}
+
+.login-layout .form-panel-header {
+    margin-bottom: 30px;
+}
+
+.login-layout .form-group {
+    margin-bottom: 22px;
+}
+
+/* Remember me and forgot password */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 25px;
+    font-size: 12px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #A5B7AE;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #D8B875;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #D8B875;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.forgot-link:hover {
+    color: #F5F1E8;
+}
+
+/* Google login */
+.login-layout .google-button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+}
+
+/* Login legal text */
+.login-layout .form-legal {
+    margin-top: 22px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 780px) {
+    .login-layout .form-panel-header {
+        margin-bottom: 22px;
+    }
+
+    .login-options {
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   LOGIN PAGE — SIGN IN BUTTON FIX
+   ========================================== */
+
+.login-layout .form-panel {
+    position: relative;
+    z-index: 2;
+}
+
+.login-layout #loginForm {
+    position: relative;
+    z-index: 3;
+}
+
+.login-layout .primary-button {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 13px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 235, 184, .38);
+    border-radius: 11px;
+    background: linear-gradient(110deg, #B99553, #E0C487 48%, #B58E4B);
+    color: #102C25;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: 0 9px 25px rgba(181, 142, 75, .2);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.login-layout .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 32px rgba(181, 142, 75, .28);
+}
+
+.login-layout .primary-button:active {
+    transform: translateY(0);
+}
+
+.login-layout .primary-button .button-arrow {
+    font-size: 19px;
+}
