@@ -266,12 +266,13 @@
                             <span></span>
                         </div>
 
-                        <button type="button" class="google-btn" disabled
-                                title="Google sign-in will be available soon">
-                            <span class="google-symbol">G</span>
-                            <span>Continue with Google</span>
-                            <span class="coming-soon">SOON</span>
-                        </button>
+                       
+<!-- GOOGLE SIGN-UP -->
+<a href="{{ url_for('auth.google_login') }}" class="google-btn">
+    <span class="google-symbol">G</span>
+    <span>Continue with Google</span>
+</a>
+ 
                     </form>
 
                     <div class="form-bottom">

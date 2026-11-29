@@ -8,6 +8,9 @@ from app.extensions import db
 from app.models import User
 from flask import Blueprint
 
+import secrets
+from app.extensions import oauth
+
 auth = Blueprint("auth", __name__, url_prefix="/auth")
 
 
@@ -111,3 +114,62 @@ def logout():
     logout_user()
     flash("You have been logged out successfully.", "success")
     return redirect(url_for("auth.login"))
+
+
+# =========================
+# GOOGLE AUTHENTICATION
+# =========================
+
+@auth.route("/google")
+def google_login():
+    redirect_uri = url_for("auth.google_callback", _external=True)
+    return oauth.google.authorize_redirect(redirect_uri)
+
+
+@auth.route("/google/callback")
+def google_callback():
+    token = oauth.google.authorize_access_token()
+    user_info = token.get("userinfo")
+
+    if not user_info:
+        flash("Google authentication failed. Please try again.", "error")
+        return redirect(url_for("auth.login"))
+
+    email = user_info.get("email", "").strip().lower()
+    full_name = user_info.get("name", "").strip()
+    email_verified = user_info.get("email_verified", False)
+
+    if not email or not email_verified:
+        flash("Google did not provide a verified email address.", "error")
+        return redirect(url_for("auth.login"))
+
+    user = User.query.filter_by(email=email).first()
+
+    # Create an account if the user does not exist
+    if not user:
+        user = User(
+            full_name=full_name or email.split("@")[0],
+            email=email
+        )
+        user.set_password(secrets.token_urlsafe(32))
+
+        db.session.add(user)
+
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            user = User.query.filter_by(email=email).first()
+
+            if not user:
+                flash("Unable to create your account. Please try again.", "error")
+                return redirect(url_for("auth.login"))
+
+    if not user.is_active:
+        flash("This account is inactive. Please contact support.", "error")
+        return redirect(url_for("auth.login"))
+
+    login_user(user)
+    flash(f"Welcome to BizPilot AI, {user.full_name}!", "success")
+
+    return redirect(url_for("auth.dashboard"))

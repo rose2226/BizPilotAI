@@ -4,7 +4,7 @@ from pathlib import Path
 from flask import Flask, jsonify
 
 from config import Config
-from app.extensions import db, migrate, login_manager, csrf
+from app.extensions import db, migrate, login_manager, csrf, oauth
 from app.models import User
 from app.routes import auth
 
@@ -32,6 +32,19 @@ def create_app(config_class=Config):
     migrate.init_app(app, db)
     login_manager.init_app(app)
     csrf.init_app(app)
+
+    oauth.init_app(app)
+
+    # Register Google OAuth
+    oauth.register(
+    name="google",
+    client_id=app.config.get("GOOGLE_CLIENT_ID"),
+    client_secret=app.config.get("GOOGLE_CLIENT_SECRET"),
+    server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+    client_kwargs={
+        "scope": "openid email profile"
+    }
+)
 
     # Authentication configuration
     login_manager.login_view = "auth.register"

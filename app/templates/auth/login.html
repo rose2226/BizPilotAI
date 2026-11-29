@@ -201,28 +201,29 @@
                 <span></span>
             </div>
 
-            <!-- GOOGLE (NOT YET CONNECTED) -->
-            <button type="button" class="google-button" disabled>
-                <span class="google-icon">
-                    <svg viewBox="0 0 48 48" width="20" height="20">
-                        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3
-                        C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12
-                        12-12c3.1 0 5.9 1.2 8 3.2l5.7-5.7C34.1 5.8 29.3
-                        4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.5z"/>
-                        <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7
-                        15.2 19 12 24 12c3.1 0 5.9 1.2 8 3.2l5.7-5.7C34.1
-                        5.8 29.3 4 24 4 16.3 4 9.6 8.4 6.3 14.7z"/>
-                        <path fill="#4CAF50" d="M24 44c5.1 0 9.8-2 13.3-5.3l-6.2-5.2
-                        C29 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8H6.1l-6.1
-                        4.7C3.2 39.3 12.7 44 24 44z"/>
-                        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3
-                        c-.8 2.3-2.3 4.3-4.3 5.6l6.2 5.2C41.1 35.2 44
-                        29.9 44 24c0-1.2-.1-2.4-.4-3.5z"/>
-                    </svg>
-                </span>
-                <span>Google sign-in</span>
-                <span class="google-soon">COMING SOON</span>
-            </button>
+            
+<!-- GOOGLE SIGN-IN -->
+<a href="{{ url_for('auth.google_login') }}" class="google-button">
+    <span class="google-icon">
+        <svg viewBox="0 0 48 48" width="20" height="20">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3
+            C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12
+            12-12c3.1 0 5.9 1.2 8 3.2l5.7-5.7C34.1 5.8 29.3
+            4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.5z"/>
+            <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7
+            15.2 19 12 24 12c3.1 0 5.9 1.2 8 3.2l5.7-5.7C34.1
+            5.8 29.3 4 24 4 16.3 4 9.6 8.4 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.1 0 9.8-2 13.3-5.3l-6.2-5.2
+            C29 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8H6.1l-6.1
+            4.7C3.2 39.3 12.7 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3
+            c-.8 2.3-2.3 4.3-4.3 5.6l6.2 5.2C41.1 35.2 44
+            29.9 44 24c0-1.2-.1-2.4-.4-3.5z"/>
+        </svg>
+    </span>
+    <span>Continue with Google</span>
+</a>
+
 
             <p class="form-legal">
                 By signing in, you agree to our
